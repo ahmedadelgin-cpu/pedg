@@ -579,6 +579,12 @@
       flex-grow: 1;
     }
 
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .btn-view {
       display: inline-flex;
       align-items: center;
@@ -601,6 +607,338 @@
       color: #ffffff;
       border-color: var(--primary);
       box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-features {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 16px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-features:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .btn-features.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(6, 182, 212, 0.14));
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.16);
+    }
+
+    .project-card.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25), var(--shadow-hover);
+    }
+
+    /* Connected Project Features & Details Showcase */
+    .project-showcase {
+      margin-top: 2.6rem;
+      scroll-margin-top: 86px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .project-showcase::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--primary), var(--primary-light));
+    }
+
+    .showcase-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 1rem 1.5rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .showcase-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-light);
+    }
+
+    .showcase-counter {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      color: var(--primary-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .showcase-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .showcase-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .showcase-nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .showcase-body {
+      padding: 1.6rem 1.5rem 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 1.6rem;
+      align-items: start;
+      animation: showcaseFade 0.28s ease;
+    }
+
+    @keyframes showcaseFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .showcase-preview {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--thumb-bg);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .showcase-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-preview .thumb-fallback i {
+      font-size: 3.4rem;
+    }
+
+    .showcase-content {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .showcase-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .showcase-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .showcase-content h3 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .showcase-block-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .showcase-block-title i {
+      color: var(--primary-light);
+    }
+
+    .showcase-overview {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.8;
+    }
+
+    .showcase-features-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .showcase-features-grid li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .showcase-features-grid li i {
+      color: #22c55e;
+      font-size: 0.9rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .showcase-link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .showcase-url-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .showcase-url-wrap > i {
+      color: var(--primary-light);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .showcase-url-text {
+      direction: ltr;
+      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .showcase-url-text:hover {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+
+    .showcase-link-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy-link:hover {
+      border-color: var(--primary);
+      color: var(--primary-light);
+    }
+
+    .btn-copy-link.copied {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #22c55e;
+    }
+
+    .btn-open-showcase {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-open-showcase:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.36);
     }
 
     .empty-results {
@@ -661,6 +999,22 @@
       }
       .search-wrap {
         max-width: 100%;
+      }
+      .showcase-body {
+        grid-template-columns: 1fr;
+        padding: 1.2rem;
+      }
+      .showcase-features-grid {
+        grid-template-columns: 1fr;
+      }
+      .showcase-topbar {
+        padding: 0.9rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .showcase-body {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -758,6 +1112,8 @@
     </div>
 
     <div class="projects-grid" id="projectsGrid"></div>
+
+    <section class="project-showcase" id="projectDetailsSection" aria-live="polite"></section>
   </main>
 
   <a href="https://wa.me/201122278442" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="تواصل عبر واتساب">
@@ -777,7 +1133,14 @@
         img: 'الصور/صفحة عطور.png',
         icon: 'fa-spray-can',
         category: 'store',
-        categoryLabel: 'متجر إلكتروني'
+        categoryLabel: 'متجر إلكتروني',
+        overview: 'متجر عطور إلكتروني بتصميم أنيق وفاخر يبرز هوية كل عطر ومكوناته بطريقة جذابة تسهل على العميل اختيار عطره المفضل وإتمام الطلب بسرعة وسلاسة.',
+        features: [
+          'عرض احترافي لتصنيفات العطور الرجالية والنسائية والشرقية',
+          'بطاقات منتجات أنيقة مع التفاصيل والأسعار بوضوح',
+          'تجربة تصفح سريعة ومتجاوبة بالكامل مع الجوال',
+          'خطوات طلب مباشرة ومبسطة لرفع معدل التحويل'
+        ]
       },
       {
         title: 'صفحة إدارة بيانات بن أبو كيان',
@@ -786,7 +1149,14 @@
         img: 'صورة صفحة البيانات.png',
         icon: 'fa-database',
         category: 'system',
-        categoryLabel: 'لوحة تحكم'
+        categoryLabel: 'لوحة تحكم',
+        overview: 'نظام إداري مخصص لمطحنة ومتجر بن أبو كيان يتيح متابعة الطلبات الواردة وتنظيم البيانات اليومية ومراقبة حركة العمل من شاشة واحدة واضحة.',
+        features: [
+          'تنظيم وعرض بيانات العملاء والطلبات بشكل فوري',
+          'واجهة تحكم مبسطة لتقليل وقت المتابعة اليومية',
+          'بحث وفرز سريع للوصول إلى أي سجل أو طلب',
+          'تصميم عملي يعمل بكفاءة على الكمبيوتر والموبايل'
+        ]
       },
       {
         title: 'صفحة بن أبو كيان',
@@ -795,7 +1165,14 @@
         img: 'صورة صفحة البن.png',
         icon: 'fa-mug-hot',
         category: 'store',
-        categoryLabel: 'متجر إلكتروني'
+        categoryLabel: 'متجر إلكتروني',
+        overview: 'متجر إلكتروني متكامل لبيع جميع أنواع وتوليفات البن الطازج بواجهة دافئة تعكس أصالة القهوة وتتيح للعميل اختيار النوع والوزن ودرجة التحميص بسهولة.',
+        features: [
+          'استعراض شامل لأنواع البن والتوليفات والأسعار',
+          'خيارات مرنة لاختيار الأوزان والتفاصيل قبل الطلب',
+          'تصميم متناسق بهوية بصرية دافئة ومريحة للعين',
+          'تجربة تسوق سريعة ومتوافقة مع جميع الشاشات'
+        ]
       },
       {
         title: 'صفحة الملابس',
@@ -804,7 +1181,14 @@
         img: 'الصور/صفحة الملابس.png',
         icon: 'fa-tshirt',
         category: 'store',
-        categoryLabel: 'متجر إلكتروني'
+        categoryLabel: 'متجر إلكتروني',
+        overview: 'متجر أزياء إلكتروني مخصص للملابس الشتوية يقدم تجربة عرض عصرية للموديلات والأسعار والمقاسات مع تنقل سريع بين الأقسام.',
+        features: [
+          'عرض منظم لأحدث الموديلات والقطع الشتوية',
+          'صور واضحة مع عرض السعر والتفاصيل الأساسية لكل قطعة',
+          'تصميم عصري يحافظ على سرعة التصفح على الجوال',
+          'ربط مباشر لخطوات الشراء والتواصل مع المتجر'
+        ]
       },
       {
         title: 'صفحة بيع منتجات جيم',
@@ -813,7 +1197,14 @@
         img: 'الصور/صفحة بيع منتجات جيم.png',
         icon: 'fa-dumbbell',
         category: 'store',
-        categoryLabel: 'متجر إلكتروني'
+        categoryLabel: 'متجر إلكتروني',
+        overview: 'متجر رياضي متخصص في عرض وبيع المكملات الغذائية وأدوات التمرين والإكسسوارات الرياضية بواجهة حيوية تبرز المنتجات وتسهل عملية الشراء.',
+        features: [
+          'تصنيف واضح للمكملات الغذائية ومستلزمات التمرين',
+          'بطاقات منتجات احترافية تبرز المواصفات والسعر',
+          'أداء سريع ومتجاوب مع مختلف أجهزة الموبايل',
+          'تجربة طلب مباشرة لخدمة الرياضيين والعملاء'
+        ]
       },
       {
         title: 'صفحة جيم واشتراكات',
@@ -822,7 +1213,14 @@
         img: 'الصور/صفحة جيم واشتراكات.png',
         icon: 'fa-running',
         category: 'fitness',
-        categoryLabel: 'جيم وتدريب'
+        categoryLabel: 'جيم وتدريب',
+        overview: 'صفحة تعريفية وتسويقية متكاملة للجيم تستعرض خطط وباقات الاشتراك والخدمات الرياضية بأسلوب احترافي يشجع الزائر على الحجز والاشتراك.',
+        features: [
+          'مقارنة واضحة بين باقات الاشتراك والأسعار والمزايا',
+          'هوية بصرية رياضية جذابة تزيد ثقة المشتركين',
+          'عرض مميزات الجيم والخدمات التدريبية بوضوح',
+          'أزرار تواصل وحجز مباشرة وسهلة الوصول'
+        ]
       },
       {
         title: 'صفحة التدريب (Training)',
@@ -831,7 +1229,14 @@
         img: 'الصور/صفحة التدريب (Training).png',
         icon: 'fa-graduation-cap',
         category: 'fitness',
-        categoryLabel: 'جيم وتدريب'
+        categoryLabel: 'جيم وتدريب',
+        overview: 'منصة تفاعلية لتنظيم البرامج التدريبية والتمارين اليومية بطريقة مرتبة وسهلة المتابعة تساعد المتدربين على الالتزام بخططهم الرياضية.',
+        features: [
+          'تنظيم البرامج والتمارين في واجهة تفاعلية واضحة',
+          'سهولة التنقل بين الجداول والمحتوى التدريبي',
+          'تصميم عصري مريح للاستخدام أثناء التمرين',
+          'تجاوب كامل مع الهواتف والأجهزة اللوحية'
+        ]
       },
       {
         title: 'صفحة أكل 1',
@@ -840,7 +1245,14 @@
         img: 'الصور/صفحة أكل 1.png',
         icon: 'fa-burger',
         category: 'store',
-        categoryLabel: 'متجر إلكتروني'
+        categoryLabel: 'متجر إلكتروني',
+        overview: 'منيو إلكتروني تفاعلي للمطاعم يعرض الأصناف والوجبات والأسعار بطريقة شهية ومنظمة تمكّن العميل من التصفح والطلب خلال ثوانٍ.',
+        features: [
+          'عرض جذاب للأصناف والوجبات مع الأسعار والأقسام',
+          'تجربة طلب سلسة ومتصلة بنظام إدارة الطلبات',
+          'واجهة سريعة وخفيفة مناسبة لتصفح الجوال',
+          'تنظيم بصري يسهّل الوصول إلى العروض والأكثر طلباً'
+        ]
       },
       {
         title: 'صفحة الطلبات',
@@ -849,7 +1261,14 @@
         img: 'الصور/صفحة الطلبات.png',
         icon: 'fa-tasks',
         category: 'system',
-        categoryLabel: 'نظام إدارة'
+        categoryLabel: 'نظام إدارة',
+        overview: 'لوحة تحكم تشغيلية لمتابعة طلبات المطعم بشكل لحظي، تساعد فريق العمل على مراجعة تفاصيل كل طلب وتنظيم مراحل التحضير والتسليم بدقة.',
+        features: [
+          'متابعة فورية لجميع الطلبات الواردة وتفاصيلها',
+          'تنظيم واضح لحالة كل طلب لتسريع التنفيذ',
+          'عرض مرتب للأصناف والكميات والإجماليات',
+          'متكاملة بالكامل مع واجهة قائمة الطعام الأساسية'
+        ]
       },
       {
         title: 'Matrix Bank - نقل البيانات',
@@ -858,7 +1277,14 @@
         img: 'الصور/Matrix Bank - نقل البيانات.png',
         icon: 'fa-server',
         category: 'system',
-        categoryLabel: 'لوحة تحكم'
+        categoryLabel: 'لوحة تحكم',
+        overview: 'لوحة إدارة تقنية متخصصة ضمن منظومة Matrix Bank لنقل البيانات ومعالجتها ومراجعتها بدقة عالية ضمن واجهة منظمة وسهلة التشغيل.',
+        features: [
+          'أدوات مخصصة لنقل ومعالجة البيانات الإدارية بسهولة',
+          'عرض دقيق ومنظم للسجلات لتقليل الأخطاء اليدوية',
+          'تصميم احترافي واضح ومناسب لإدارة العمليات اليومية',
+          'تكامل مباشر مع المنصة الرئيسية للبنك'
+        ]
       },
       {
         title: 'Matrix Bank - الصفحة الرئيسية',
@@ -867,7 +1293,14 @@
         img: 'الصور/Matrix Bank - الصفحة الرئيسية.png',
         icon: 'fa-university',
         category: 'system',
-        categoryLabel: 'منصة بنكية'
+        categoryLabel: 'منصة بنكية',
+        overview: 'واجهة مصرفية رقمية بتصميم حديث يعكس الموثوقية والأمان، وتعرض الخدمات البنكية الأساسية بأسلوب سلس يسهل على المستخدم الوصول لكل خدمة.',
+        features: [
+          'هوية بصرية احترافية مستوحاة من المنصات المصرفية الحديثة',
+          'تنظيم واضح للأقسام والخدمات المالية الرئيسية',
+          'تجربة استخدام سلسة ومتجاوبة على كل الأجهزة',
+          'أداء سريع وواجهة مهيأة للتكامل مع لوحة الإدارة'
+        ]
       },
       {
         title: 'صفحة إضافة كل المصاريف',
@@ -876,7 +1309,14 @@
         img: 'الصور/صفحة إضافة كل المصاريف.png',
         icon: 'fa-wallet',
         category: 'system',
-        categoryLabel: 'نظام مالي'
+        categoryLabel: 'نظام مالي',
+        overview: 'تطبيق ويب مالي عملي يمكّن المستخدم أو صاحب النشاط من تسجيل جميع المصاريف اليومية وتصنيفها ومتابعة الإجماليات بسهولة لضبط الميزانية.',
+        features: [
+          'إضافة المصاريف بسرعة مع تحديد القيمة والتفاصيل',
+          'تجميع وحساب الإجماليات بشكل تلقائي ودقيق',
+          'واجهة منظمة تسهل مراجعة النفقات اليومية والشهرية',
+          'استخدام مريح وسريع عبر الهاتف أو الكمبيوتر'
+        ]
       },
       {
         title: 'هايبر ابو كيان - الصفحة الرئيسية',
@@ -885,7 +1325,14 @@
         img: 'الصور/Screenshot 2026-12-31 092628.png',
         icon: 'fa-shopping-basket',
         category: 'store',
-        categoryLabel: 'متجر إلكتروني'
+        categoryLabel: 'متجر إلكتروني',
+        overview: 'متجر سوبرماركت إلكتروني شامل يضم أكثر من 112 صنفاً موزعاً على أقسام الخضار والفواكه والألبان والمخبوزات والمنظفات والأجهزة المنزلية مع سلة تسوق وتصفية ذكية.',
+        features: [
+          'تصفية فورية حسب القسم أو العروض أو الأكثر طلباً',
+          'بحث سريع داخل أكثر من 112 منتجاً بأسعار واضحة',
+          'سلة تسوق تفاعلية مع متابعة الطلب وتحديث لحظي',
+          'تصميم عربي RTL أنيق ومتجاوب مع الجوال والكمبيوتر'
+        ]
       },
       {
         title: 'هايبر ابو كيان - لوحة الطلبات',
@@ -894,22 +1341,181 @@
         img: 'الصور/Screenshot 2026-12-31 092728.png',
         icon: 'fa-clipboard-list',
         category: 'system',
-        categoryLabel: 'لوحة تحكم'
+        categoryLabel: 'لوحة تحكم',
+        overview: 'لوحة إدارة متكاملة ومتصلة سحابياً بمتجر هايبر ابو كيان تتيح استقبال طلبات العملاء لحظياً ومراجعة إيصالات الدفع وتعديل المنتجات وأكواد الخصم وتصدير التقارير.',
+        features: [
+          'إحصائيات مباشرة للطلبات الواردة والإجماليات ومراحل التجهيز',
+          'مراجعة إيصالات الدفع الإلكتروني مع أزرار قبول ورفض',
+          'إدارة المنتجات والأقسام وأكواد الخصم ووضع قفل التعديل',
+          'بحث متقدم وتصفية وتصدير سجل الطلبات بصيغة CSV'
+        ]
       }
     ];
 
     let activeCategory = 'all';
+    let selectedProjectIndex = 0;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderShowcase(shouldScroll = false) {
+      const section = document.getElementById('projectDetailsSection');
+      const p = PROJECTS[selectedProjectIndex];
+      if (!p || !section) return;
+
+      const featuresHtml = p.features
+        .map(
+          (feat) => `
+            <li>
+              <i class="fas fa-circle-check"></i>
+              <span>${escapeHtml(feat)}</span>
+            </li>`
+        )
+        .join('');
+
+      section.innerHTML = `
+        <div class="showcase-topbar">
+          <div class="showcase-eyebrow">
+            <i class="fas fa-link"></i>
+            <span>مميزات وتفاصيل المشروع</span>
+            <span class="showcase-counter">${selectedProjectIndex + 1} / ${PROJECTS.length}</span>
+          </div>
+          <div class="showcase-nav">
+            <button type="button" class="showcase-nav-btn" id="showcasePrevBtn" title="المشروع السابق">
+              <i class="fas fa-chevron-right"></i>
+              <span>السابق</span>
+            </button>
+            <button type="button" class="showcase-nav-btn" id="showcaseNextBtn" title="المشروع التالي">
+              <span>التالي</span>
+              <i class="fas fa-chevron-left"></i>
+            </button>
+          </div>
+        </div>
+        <div class="showcase-body">
+          <div class="showcase-preview">
+            <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="thumb-fallback" style="display:none;">
+              <i class="fas ${escapeHtml(p.icon)}"></i>
+            </div>
+          </div>
+          <div class="showcase-content">
+            <div class="showcase-head">
+              <span class="showcase-cat-pill">
+                <i class="fas ${escapeHtml(p.icon)}"></i>
+                ${escapeHtml(p.categoryLabel)}
+              </span>
+              <h3>${escapeHtml(p.title)}</h3>
+            </div>
+
+            <div>
+              <div class="showcase-block-title">
+                <i class="fas fa-circle-info"></i>
+                <span>نبذة عن المشروع</span>
+              </div>
+              <p class="showcase-overview">${escapeHtml(p.overview)}</p>
+            </div>
+
+            <div>
+              <div class="showcase-block-title">
+                <i class="fas fa-list-check"></i>
+                <span>مميزات المشروع</span>
+              </div>
+              <ul class="showcase-features-grid">
+                ${featuresHtml}
+              </ul>
+            </div>
+
+            <div>
+              <div class="showcase-block-title">
+                <i class="fas fa-globe"></i>
+                <span>رابط المشروع</span>
+              </div>
+              <div class="showcase-link-box">
+                <div class="showcase-url-wrap">
+                  <i class="fas fa-arrow-up-right-from-square"></i>
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="showcase-url-text" title="${escapeHtml(p.url)}">${escapeHtml(p.url)}</a>
+                </div>
+                <div class="showcase-link-actions">
+                  <button type="button" class="btn-copy-link" id="copyProjectUrlBtn" data-url="${escapeHtml(p.url)}">
+                    <i class="fas fa-copy"></i>
+                    <span>نسخ الرابط</span>
+                  </button>
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn-open-showcase">
+                    <span>فتح المشروع</span>
+                    <i class="fas fa-arrow-up-left-from-square" style="font-size:0.76rem;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('showcasePrevBtn').addEventListener('click', () => {
+        selectedProjectIndex = (selectedProjectIndex - 1 + PROJECTS.length) % PROJECTS.length;
+        renderProjects();
+        renderShowcase(false);
+      });
+
+      document.getElementById('showcaseNextBtn').addEventListener('click', () => {
+        selectedProjectIndex = (selectedProjectIndex + 1) % PROJECTS.length;
+        renderProjects();
+        renderShowcase(false);
+      });
+
+      document.getElementById('copyProjectUrlBtn').addEventListener('click', async function () {
+        const url = this.dataset.url;
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+            ok = true;
+          }
+        } catch {}
+        if (!ok) {
+          const temp = document.createElement('textarea');
+          temp.value = url;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            ok = document.execCommand('copy');
+          } catch {}
+          document.body.removeChild(temp);
+        }
+        if (ok) {
+          this.classList.add('copied');
+          this.innerHTML = '<i class="fas fa-check"></i><span>تم النسخ</span>';
+          setTimeout(() => {
+            this.classList.remove('copied');
+            this.innerHTML = '<i class="fas fa-copy"></i><span>نسخ الرابط</span>';
+          }, 2000);
+        }
+      });
+
+      if (shouldScroll) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
 
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
       const query = document.getElementById('projectSearch').value.trim().toLowerCase();
 
-      const filtered = PROJECTS.filter((p) => {
+      const filtered = PROJECTS.map((p, idx) => ({ p, idx })).filter(({ p }) => {
         const matchCat = activeCategory === 'all' || p.category === activeCategory;
         const matchQuery =
           !query ||
           p.title.toLowerCase().includes(query) ||
           p.desc.toLowerCase().includes(query) ||
+          p.overview.toLowerCase().includes(query) ||
           p.categoryLabel.toLowerCase().includes(query);
         return matchCat && matchQuery;
       });
@@ -920,26 +1526,33 @@
       }
 
       grid.innerHTML = filtered
-        .map(
-          (p) => `
-          <article class="project-card">
+        .map(({ p, idx }) => {
+          const isSelected = idx === selectedProjectIndex;
+          return `
+          <article class="project-card${isSelected ? ' is-selected' : ''}">
             <div class="project-thumb">
-              <span class="cat-badge">${p.categoryLabel}</span>
-              <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="cat-badge">${escapeHtml(p.categoryLabel)}</span>
+              <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="thumb-fallback" style="display:none;">
-                <i class="fas ${p.icon}"></i>
+                <i class="fas ${escapeHtml(p.icon)}"></i>
               </div>
             </div>
             <div class="project-body">
-              <h3>${p.title}</h3>
-              <p>${p.desc}</p>
-              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn-view">
-                <span>عرض المشروع</span>
-                <i class="fas fa-arrow-up-left-from-square" style="font-size:0.78rem;"></i>
-              </a>
+              <h3>${escapeHtml(p.title)}</h3>
+              <p>${escapeHtml(p.desc)}</p>
+              <div class="card-actions">
+                <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn-view">
+                  <span>عرض المشروع</span>
+                  <i class="fas fa-arrow-up-left-from-square" style="font-size:0.78rem;"></i>
+                </a>
+                <button type="button" class="btn-features${isSelected ? ' active' : ''}" data-project-index="${idx}">
+                  <i class="fas fa-list-check"></i>
+                  <span>مميزات المشروع</span>
+                </button>
+              </div>
             </div>
-          </article>`
-        )
+          </article>`;
+        })
         .join('');
     }
 
@@ -956,13 +1569,23 @@
       }
     }
 
+    document.getElementById('projectsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-features');
+      if (!btn) return;
+      const idx = Number(btn.dataset.projectIndex);
+      if (Number.isNaN(idx) || idx < 0 || idx >= PROJECTS.length) return;
+      selectedProjectIndex = idx;
+      renderProjects();
+      renderShowcase(true);
+    });
+
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       document.body.classList.toggle('dark-mode');
       try {
         localStorage.setItem('ahmed_portfolio_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
       } catch {}
       document.querySelectorAll("img[data-local]").forEach((img) => { img.src = img.dataset.local; });
-    updateThemeUI();
+      updateThemeUI();
     });
 
     document.getElementById('filterPills').addEventListener('click', (e) => {
@@ -986,6 +1609,7 @@
     document.querySelectorAll("img[data-local]").forEach((img) => { img.src = img.dataset.local; });
     updateThemeUI();
     renderProjects();
+    renderShowcase(false);
   </script>
 </body>
 </html>
